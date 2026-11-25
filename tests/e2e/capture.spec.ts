@@ -33,6 +33,7 @@ test("labels simulation and sends no cross-origin writes", async ({ page }) => {
 
 test("renders hostile names as literal text", async ({ page }) => {
   await page.goto("/capture");
+  await page.getByRole("button", { name: "Whirlpool Drain Pump" }).click();
   await page.getByTestId("part-name").fill("<img src=x onerror=window.__xss=1>");
   await page.getByTestId("location-input").fill("T-1");
   await page.getByTestId("save-part").click();

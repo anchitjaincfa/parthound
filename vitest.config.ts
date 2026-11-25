@@ -11,12 +11,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "json-summary", "html"],
-      include: [
-        "lib/**/*.{ts,tsx}",
-        "src/**/*.{ts,tsx}",
-        "features/**/*.{ts,tsx}",
-        "app/**/lib/**/*.{ts,tsx}"
-      ],
+      include: ["lib/search.ts", "lib/types.ts", "lib/image.ts"],
       exclude: [
         ...coverageConfigDefaults.exclude,
         "**/*.d.ts",

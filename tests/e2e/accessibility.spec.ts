@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 async function expectAccessible(page: Page, label: string) {
-  const results = await new AxeBuilder({ page })
+  const results = await new AxeBuilder({ page: page as never })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
   if (results.violations.length) {
@@ -26,6 +26,8 @@ test("capture form and error state are accessible", async ({ page }) => {
   await page.goto("/capture");
   await expect(page.getByRole("heading", { name: /capture|add|log/i })).toBeVisible();
   await expectAccessible(page, "capture");
+  await page.getByRole("button", { name: "Whirlpool Drain Pump" }).click();
+  await page.getByTestId("part-name").fill("");
   await page.getByTestId("save-part").click();
   await expect(page.getByRole("alert").first()).toBeVisible();
   await expectAccessible(page, "capture-error");
