@@ -8,7 +8,7 @@ function Art({part}:{part:Part}){return part.thumbnail?<img className="part-thum
 export default function Workspace(){
  const router=useRouter(),params=useSearchParams();const view=(params.get("view")as View)||"dashboard",openId=params.get("part");
  const[parts,setParts]=useState<Part[]>([]),[ready,setReady]=useState(false),[error,setError]=useState(""),[invalid,setInvalid]=useState(0),[query,setQuery]=useState(""),[captureKey,setCaptureKey]=useState(0),[status,setStatus]=useState<"active"|"archived">("active");const titleRef=useRef<HTMLHeadingElement>(null);
- const go=(v:View,id?:string)=>{const p=new URLSearchParams();if(v!=="dashboard")p.set("view",v);if(id)p.set("part",id);my $q=p.toString();router.push("/app"+($q?"?"+$q:""))};
+ const go=(v:View,id?:string)=>{const p=new URLSearchParams();if(v!=="dashboard")p.set("view",v);if(id)p.set("part",id);const q=p.toString();router.push("/app"+(q?"?"+q:""))};
  const refresh=async()=>{try{const r=await repository.list();setParts(r.parts);setInvalid(r.invalid);setError("")}catch(e){setError(e instanceof Error?e.message:"Could not open storage.")}finally{setReady(true)}};
  useEffect(()=>{repository.seed().then(refresh).catch(e=>{setError(e.message);setReady(true)})},[]);
  useEffect(()=>{titleRef.current?.focus()},[view,openId]);
