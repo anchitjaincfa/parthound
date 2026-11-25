@@ -1,0 +1,1 @@
+import{Suspense}from"react";import Workspace from"@/components/Workspace";export default function AppPage(){return <Suspense fallback={<main className="loading">Opening the parts bin...</main>}><Workspace/></Suspense>}
