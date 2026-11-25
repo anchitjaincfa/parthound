@@ -1,0 +1,4 @@
+// Inert tripwire fixture; never imported as code.
+element.innerHTML = userInput;
+eval(userInput);
+const props = { dangerouslySetInnerHTML: { __html: userInput } };
