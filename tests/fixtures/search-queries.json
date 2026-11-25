@@ -1,0 +1,17 @@
+[
+  {"query":"whirlpool pumps in B3","expectedFirstId":"sample-drain-pump"},
+  {"query":"tested igniter","expectedFirstId":"sample-oven-igniter"},
+  {"query":"w10-130913","expectedFirstId":"sample-drain-pump"},
+  {"query":"W10130913","expectedFirstId":"sample-drain-pump"},
+  {"query":"fridge fan","expectedFirstId":"sample-evaporator-fan"},
+  {"query":"refrigerator motor shelf A2","expectedFirstId":"sample-evaporator-fan"},
+  {"query":"untested control board","expectedFirstId":"sample-control-board"},
+  {"query":"dryer heating element","expectedFirstId":"sample-heating-element"},
+  {"query":"used tested motor","expectedFirstId":"sample-washer-motor"},
+  {"query":"for parts compressor","expectedFirstId":"sample-compressor"},
+  {"query":"Samsung valve","expectedFirstId":"sample-water-valve"},
+  {"query":"quantity 2 drain pump","expectedFirstId":"sample-drain-pump"},
+  {"query":"B-3-2","expectedFirstId":"sample-drain-pump"},
+  {"query":"GE ice maker","expectedFirstId":"sample-ice-maker"},
+  {"query":"scratch housing motor","expectedFirstId":"sample-washer-motor"}
+]
