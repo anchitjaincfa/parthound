@@ -1,0 +1,19 @@
+import{ImportSchema,PartSchema,type Part}from"./types";const DB="parthound-demo",VERSION=1,STORE="parts",META="meta",SHOP="demo";
+export const seedParts:Part[]=[
+["seed-pump","Drain pump assembly","Pump","Washer","Whirlpool","W10130913","used-tested","A","2","1",2,"Bench-tested, quiet cycle."],
+["seed-motor","Washer drive motor","Motor","Washer","GE","WH20X10093","used-tested","B","4","2",1,"Small scratch on housing."],
+["seed-igniter","Dryer gas igniter","Ignition","Dryer","Samsung","DC47-00022A","new","C","1","3",1,"New old stock."],
+["seed-element","Dryer heating element","Heating","Dryer","LG","5301EL1001J","used-tested","B","3","1",1,"Continuity checked."],
+["seed-board","Main control board","Electronics","Refrigerator","Frigidaire","5304531885","used-untested","D","2","4",1,"Pulled from cosmetic-damage unit."],
+["seed-valve","Water inlet valve","Valve","Dishwasher","Bosch","00628334","for-parts","E","1","2",1,"One solenoid intermittent."]
+].map(v=>{const[id,name,category,applianceType,brand,partNumber,condition,zone,shelf,bin,quantity,notes]=v as[string,string,string,string,string,string,Part["condition"],string,string,string,number,string];return{id,shopId:SHOP,schemaVersion:1,name,category,applianceType,brand,partNumber,compatibleModels:[],condition,location:{zone,shelf,bin},quantity,notes,identifiedBy:"simulated",aiSuggestion:{name,category,band:"High",source:"demo"},reviewStatus:"confirmed",status:"active",createdAt:"2026-11-24T08:00:00.000Z",updatedAt:"2026-11-24T08:00:00.000Z"}});
+function req<T>(r:IDBRequest<T>):Promise<T>{return new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function done(tx:IDBTransaction):Promise<void>{return new Promise((ok,no)=>{tx.oncomplete=()=>ok();tx.onabort=()=>no(tx.error||Error("Storage transaction failed"));tx.onerror=()=>no(tx.error)})}
+async function open(){if(!("indexedDB"in window))throw Error("Storage is unavailable. Leave private browsing and try again.");return new Promise<IDBDatabase>((ok,no)=>{const r=indexedDB.open(DB,VERSION);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:"id"});if(!d.objectStoreNames.contains(META))d.createObjectStore(META)};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(Error("Storage is unavailable. Private browsing may be blocking it."))})}
+export class InventoryRepository{
+async seed(){const d=await open(),tx=d.transaction([STORE,META],"readwrite"),meta=tx.objectStore(META),seeded=await req(meta.get("seeded"));if(!seeded){const s=tx.objectStore(STORE);seedParts.forEach(p=>s.put(p));meta.put(true,"seeded")}await done(tx);d.close()}
+async list():Promise<{parts:Part[];invalid:number}>{const d=await open(),raw=await req(d.transaction(STORE).objectStore(STORE).getAll());d.close();let invalid=0;const parts=raw.flatMap(x=>{const r=PartSchema.safeParse(x);if(!r.success){invalid++;return[]}return[r.data]});return{parts:parts.filter(p=>p.shopId===SHOP).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)),invalid}}
+async put(part:Part){const parsed=PartSchema.parse(part),d=await open(),tx=d.transaction(STORE,"readwrite");tx.objectStore(STORE).put(parsed);try{await done(tx)}catch(e){if(tx.error?.name==="QuotaExceededError")throw Error("Storage is full. Export or archive parts before adding more.");throw e}finally{d.close()}}
+async replaceImport(payload:unknown){const parsed=ImportSchema.parse(payload),d=await open(),tx=d.transaction([STORE,META],"readwrite"),s=tx.objectStore(STORE);s.clear();parsed.parts.forEach(p=>s.put(p));tx.objectStore(META).put(true,"seeded");await done(tx);d.close()}
+async reset(){const d=await open(),tx=d.transaction([STORE,META],"readwrite"),s=tx.objectStore(STORE);s.clear();seedParts.forEach(p=>s.put(p));tx.objectStore(META).put(true,"seeded");await done(tx);d.close()}}
+export const repository=new InventoryRepository();
