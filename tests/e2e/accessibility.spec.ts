@@ -26,6 +26,8 @@ test("capture form and error state are accessible", async ({ page }) => {
   await page.goto("/capture");
   await expect(page.getByRole("heading", { name: /capture|add|log/i })).toBeVisible();
   await expectAccessible(page, "capture");
+  await page.getByRole("button", { name: "Whirlpool Drain Pump" }).click();
+  await page.getByTestId("part-name").fill("");
   await page.getByTestId("save-part").click();
   await expect(page.getByRole("alert").first()).toBeVisible();
   await expectAccessible(page, "capture-error");
