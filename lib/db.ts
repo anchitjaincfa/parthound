@@ -2,7 +2,7 @@ import{ImportSchema,PartSchema,type Part}from"./types";const DB="parthound-demo"
 export const seedParts:Part[]=[
 ["seed-pump","Drain pump assembly","Pump","Washer","Whirlpool","W10130913","used-tested","A","2","1",2,"Bench-tested, quiet cycle."],
 ["seed-motor","Washer drive motor","Motor","Washer","GE","WH20X10093","used-tested","B","4","2",1,"Small scratch on housing."],
-["seed-igniter","Dryer gas igniter","Ignition","Dryer","Samsung","DC47-00022A","new","C","1","3",1,"New old stock."],
+["seed-igniter","Dryer gas igniter","Ignition","Dryer","Samsung","DC47-00022A","used-tested","C","1","3",1,"Bench-tested, glows in 30s."],
 ["seed-element","Dryer heating element","Heating","Dryer","LG","5301EL1001J","used-tested","B","3","1",1,"Continuity checked."],
 ["seed-board","Main control board","Electronics","Refrigerator","Frigidaire","5304531885","used-untested","D","2","4",1,"Pulled from cosmetic-damage unit."],
 ["seed-valve","Water inlet valve","Valve","Dishwasher","Bosch","00628334","for-parts","E","1","2",1,"One solenoid intermittent."]
